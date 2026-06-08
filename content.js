@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
 			const currentTab = tabs[0];
 			if (localTabs.find((tab) => tab.id === currentTab.id)) {
-				startBtn.textContent = 'Stop';
+				startBtn.textContent = 'Stop Refreshing';
 				startBtn.classList.remove('start-btn');
 				startBtn.classList.add('stop-btn');
 			}
@@ -25,13 +25,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
 	// start/stop button click event listener
 	startBtn.addEventListener('click', () => {
-		if (startBtn.textContent === 'Start') {
+		if (startBtn.textContent === 'Start Refreshing') {
 			const hours = document.getElementById('hours').value;
 			const minutes = document.getElementById('minutes').value;
 			const seconds = document.getElementById('seconds').value;
 			const interval = hours * 60 * 60 * 1000 + minutes * 60 * 1000 + seconds * 1000;
-			console.log(interval);
-			startBtn.textContent = 'Stop';
+			startBtn.textContent = 'Stop Refreshing';
 			startBtn.classList.remove('start-btn');
 			startBtn.classList.add('stop-btn');
 			noActiveTabs.style.display = 'none';
@@ -39,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			chrome.runtime.sendMessage({ action: 'handleStart', interval });
 		} else {
 			chrome.runtime.sendMessage({ action: 'handleStop' });
-			startBtn.textContent = 'Start';
+			startBtn.textContent = 'Start Refreshing';
 			startBtn.classList.remove('stop-btn');
 			startBtn.classList.add('start-btn');
 		}
